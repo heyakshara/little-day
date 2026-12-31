@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>little.day ♡</title>
+    <meta name="description" content="A soft little space to organise your tasks, notes and everyday moments.">
+    <meta name="theme-color" content="#fbf7f2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="little.day">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <header class="top-bar">
+        <button id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☾</button>
+        <button id="install-app-btn" class="install-app-btn" type="button" hidden>＋ Install app</button>
+        <div class="logo">little.day <span>♡</span></div>
+        <div class="tagline">YOUR LITTLE PRODUCTIVITY SPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#overview">Overview</a>
+            <a href="#calendar-panel">Calendar</a>
+            <a href="#tasks-panel">My tasks</a>
+            <a href="#notes-panel">Notes</a>
+            <a href="#analytics-panel">Insights</a>
+            <a href="#settings-panel">Settings</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="welcome app-page" data-page="overview" id="overview">
+    <p class="eyebrow" id="current-date"></p>
+
+    <h1><span id="greeting">Make today lovely.</span></h1>
+
+            <p class="subtitle">
+                A little space to organise your thoughts,
+                tasks and everyday moments.
+            </p>
+        </section>
+        <section class="stats-section app-page" data-page="overview">
+
+    <div class="stat-card">
+        <span class="stat-icon">✿</span>
+        <p>Total tasks</p>
+        <h2 id="total-stat">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">♡</span>
+        <p>Completed</p>
+        <h2 id="completed-stat">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-icon">✧</span>
+        <p>Pending</p>
+        <h2 id="pending-stat">0</h2>
+    </div>
+
+</section>
+        <div class="dashboard-grid">
+        <div class="planning-column">
+        <section class="calendar-section app-page" data-page="calendar" id="calendar-panel">
+    <div class="calendar-header">
+        <div>
+            <p class="eyebrow">PLAN YOUR DAYS ✿</p>
+            <h2 id="calendar-month">December 2026</h2>
+        </div>
+
+        <div class="calendar-navigation">
+            <button id="prev-month">‹</button>
+            <button id="next-month">›</button>
+        </div>
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <div id="calendar-days" class="calendar-days"></div>
+
+    <p class="calendar-note">♡ Select a date to view its tasks</p>
+</section>
+
+        <section class="week-section app-page" data-page="calendar">
+            <div class="week-header"><div><p class="eyebrow">A LITTLE LOOK AHEAD ✧</p><h2>Your week</h2></div><p id="week-range"></p></div>
+            <div id="week-days" class="week-days"></div>
+        </section>
+        </div>
+        <section class="task-section app-page" data-page="tasks" id="tasks-panel">
+
+    <div class="task-header">
+        <h2>My tasks</h2>
+        <p id="selected-date-label"></p>
+        <p>A little progress every day ♡</p>
+    </div>
+    <div class="progress-section">
+    <div class="progress-info">
+        <span>Today's progress</span>
+        <span id="progress-percent">0%</span>
+    </div>
+
+    <div class="progress-track">
+        <div id="progress-fill"></div>
+    </div>
+
+    <p id="task-count">0 tasks left today ♡</p>
+</div>
+
+    <div class="task-input-area">
+    <input
+        type="text"
+        id="task-input"
+        placeholder="What needs to get done today?"
+    >
+
+    <select id="task-category" aria-label="Task category">
+        <option value="Study">Study</option>
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+    </select>
+
+    <select id="task-priority" aria-label="Task priority">
+        <option value="Medium">Medium priority</option>
+        <option value="High">High priority</option>
+        <option value="Low">Low priority</option>
+    </select>
+
+    <select id="task-repeat" aria-label="Repeat task">
+        <option value="none">No repeat</option>
+        <option value="daily">Repeat daily</option>
+        <option value="weekly">Repeat weekly</option>
+    </select>
+    <button id="add-task-btn">+ Add task</button>
+</div>
+    <div class="filter-area">
+    <label for="category-filter">Show:</label>
+
+    <select id="category-filter" aria-label="Filter by category">
+        <option value="All">All tasks</option>
+        <option value="Study">Study</option>
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+    </select>
+
+    <input
+        type="search"
+        id="task-search"
+        placeholder="Search tasks..."
+        aria-label="Search tasks"
+    >
+
+    <select id="task-sort" aria-label="Sort tasks">
+        <option value="default">Default order</option>
+        <option value="high">Highest priority</option>
+        <option value="low">Lowest priority</option>
+    </select>
+</div>
+    <div id="task-list">
+        <!-- Tasks will appear here later -->
+    </div>
+
+</section>
+        </div>
+
+        <section class="extra-grid">
+            <section class="feature-panel notes-panel app-page" data-page="notes" id="notes-panel">
+                <div class="feature-heading">
+                    <div><p class="eyebrow">THOUGHTS & IDEAS ✧</p><h2>Little notes</h2></div>
+                    <span class="feature-symbol">✎</span>
+                </div>
+                <div class="note-composer">
+                    <input id="note-title" type="text" maxlength="70" placeholder="Give your note a title..." aria-label="Note title">
+                    <textarea id="note-content" rows="3" maxlength="1500" placeholder="Write down whatever's on your mind..." aria-label="Note content"></textarea>
+                    <button id="save-note-btn" type="button">+ Save note</button>
+                </div>
+                <div id="notes-list" class="notes-list"></div>
+            </section>
+
+            <section class="feature-panel analytics-panel app-page" data-page="insights" id="analytics-panel">
+                <div class="feature-heading">
+                    <div><p class="eyebrow">SMALL STEPS ADD UP ✿</p><h2>Weekly insights</h2></div>
+                    <span class="feature-symbol">↗</span>
+                </div>
+                <p class="feature-description">Completed tasks over the last seven days.</p>
+                <div id="analytics-chart" class="analytics-chart" aria-label="Completed tasks over the last seven days"></div>
+                <div class="analytics-summary">
+                    <div><span id="weekly-completed">0</span><small>completed this week</small></div>
+                    <div><span id="weekly-rate">0%</span><small>completion rate</small></div>
+                </div>
+            </section>
+        </section>
+
+        <section class="feature-panel settings-panel app-page" data-page="settings" id="settings-panel">
+            <div class="feature-heading">
+                <div><p class="eyebrow">MAKE IT YOURS ♡</p><h2>Settings</h2></div>
+                <span class="feature-symbol">⚙</span>
+            </div>
+            <div class="settings-content">
+                <div><strong>Appearance</strong><p>Switch between the light and dark themes using the moon button at the top.</p></div>
+                <div><strong>Install little.day</strong><p>Add little.day to your home screen or desktop for an app-like window. Installation appears when your browser supports it.</p><button id="settings-install-btn" type="button" class="secondary-button">Install little.day</button><p id="install-help" class="install-help" aria-live="polite">For offline support, open this project through localhost or a secure website (HTTPS).</p></div>
+                <div><strong>Your data</strong><p>Your tasks and notes are saved in this browser. You can download a backup whenever you like.</p><button id="export-data-btn" type="button" class="secondary-button">Download my backup</button></div>
+            </div>
+        </section>
+    </main>
+<script src="script.js"></script>
+
+
+</body>
+</html>
